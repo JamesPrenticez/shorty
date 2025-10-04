@@ -1,0 +1,5 @@
+procs:
+  'shorty:server':
+    shell: 'nx serve shorty-server'
+  'shorty:app':
+    shell: 'nx serve shorty-app'

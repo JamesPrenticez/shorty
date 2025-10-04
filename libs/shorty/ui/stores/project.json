@@ -1,0 +1,8 @@
+{
+  "name": "dic-magic:stores",
+  "$schema": "../../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/dice-magic/ui/stores/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {}
+}

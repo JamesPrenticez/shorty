@@ -1,0 +1,75 @@
+{
+  "name": "shorty-app",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/shorty/app/src",
+  "projectType": "application",
+  "tags": [
+    "scope:shorty",
+    "type:app",
+    "tier:frontend",
+    "environment:dev",
+    "environment:prod"
+],
+  "targets": {
+    "build": {
+      "executor": "@nx/vite:build",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/shorty/app"
+      },
+      "configurations": {
+        "development": {
+          "mode": "development"
+        },
+        "production": {
+          "mode": "production"
+        }
+      }
+    },
+    "serve": {
+      "executor": "@nx/vite:dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "shorty-app:build"
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "shorty-app:build:development",
+          "hmr": true
+        },
+        "production": {
+          "buildTarget": "shorty-app:build:production",
+          "hmr": false
+        }
+      }
+    },
+    "preview": {
+      "dependsOn": ["build"],
+      "executor": "@nx/vite:preview-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "shorty-app:build"
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "shorty-app:build:development"
+        },
+        "production": {
+          "buildTarget": "shorty-app:build:production"
+        }
+      }
+    },
+    "lint": {
+      "executor": "@nx/eslint:lint"
+    },
+    "serve-static": {
+      "executor": "@nx/web:file-server",
+      "dependsOn": ["build"],
+      "options": {
+        "buildTarget": "app:build",
+        "spa": true
+      }
+    }
+  }
+}
