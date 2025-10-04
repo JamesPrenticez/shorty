@@ -1,11 +1,14 @@
 import * as ReactDOM from 'react-dom/client';
+import { BrowserRouter } from 'react-router-dom';
 import '@shared/assets/styles/styles.css';
-import { AppLayout } from './app';
+import { App } from './app';
 
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
 );
 
 root.render(
-    <AppLayout/>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
 );
